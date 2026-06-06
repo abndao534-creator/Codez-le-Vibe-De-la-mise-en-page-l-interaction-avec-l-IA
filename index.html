@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atelier — Galerie Produits</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+  :root{
+    --bg:#F7F4EE;
+    --surface:#FFFFFF;
+    --surface2:#F0ECE3;
+    --text:#1A1714;
+    --text2:#6B6560;
+    --text3:#9E9890;
+    --accent:#C4601A;
+    --border:#E2DDD4;
+    --tag-bg:#FDF0E0;
+    --tag-text:#8A4A0D;
+    --badge-bg:#1A1714;
+    --badge-text:#F7F4EE;
+    --btn-bg:#1A1714;
+    --btn-text:#F7F4EE;
+    --btn-hover:#3A3330;
+    --shadow:0 2px 20px rgba(0,0,0,0.08);
+    --shadow-hover:0 12px 40px rgba(0,0,0,0.16);
+    --toggle-bg:#E2DDD4;
+    --toggle-knob:#1A1714;
+  }
+
+  [data-theme="dark"]{
+    --bg:#141210;
+    --surface:#1E1B18;
+    --surface2:#272320;
+    --text:#F2EDE4;
+    --text2:#9E9890;
+    --text3:#6B6560;
+    --accent:#E8935A;
+    --border:#2E2A26;
+    --tag-bg:#2E1E0A;
+    --tag-text:#E8935A;
+    --badge-bg:#E8935A;
+    --badge-text:#1A0A00;
+    --btn-bg:#E8935A;
+    --btn-text:#1A0A00;
+    --btn-hover:#F0A870;
+    --shadow:0 2px 20px rgba(0,0,0,0.4);
+    --shadow-hover:0 12px 40px rgba(0,0,0,0.6);
+    --toggle-bg:#3A3530;
+    --toggle-knob:#E8935A;
+  }
+
+  body{
+    font-family:'DM Sans',sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    min-height:100vh;
+    transition:background 0.4s ease, color 0.4s ease;
+  }
+
+  /* ── Header ── */
+  header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:2rem 3rem 1.5rem;
+    border-bottom:1px solid var(--border);
+    transition:border-color 0.4s ease;
+  }
+
+  .brand{
+    font-family:'Playfair Display',serif;
+    font-size:24px;
+    letter-spacing:-0.3px;
+    color:var(--text);
+    transition:color 0.4s ease;
+  }
+  .brand span{color:var(--accent);transition:color 0.4s ease}
+
+  .toggle-wrap{display:flex;align-items:center;gap:12px}
+
+  .toggle-label{
+    font-size:13px;
+    color:var(--text2);
+    transition:color 0.4s ease;
+    user-select:none;
+  }
+
+  .toggle{
+    width:48px;height:26px;
+    border-radius:13px;
+    background:var(--toggle-bg);
+    position:relative;
+    cursor:pointer;
+    border:none;
+    outline:none;
+    transition:background 0.35s ease;
+    flex-shrink:0;
+  }
+  .toggle::after{
+    content:'';
+    position:absolute;
+    top:4px;left:4px;
+    width:18px;height:18px;
+    border-radius:50%;
+    background:var(--toggle-knob);
+    transition:transform 0.35s ease, background 0.35s ease;
+  }
+  [data-theme="dark"] .toggle::after{transform:translateX(22px)}
+
+  /* ── Main ── */
+  main{
+    max-width:1100px;
+    margin:0 auto;
+    padding:3rem 3rem 4rem;
+  }
+
+  .subtitle{
+    font-size:12px;
+    letter-spacing:2.5px;
+    text-transform:uppercase;
+    color:var(--text3);
+    margin-bottom:0.5rem;
+    transition:color 0.4s ease;
+  }
+
+  h1{
+    font-family:'Playfair Display',serif;
+    font-size:38px;
+    font-weight:400;
+    color:var(--text);
+    margin-bottom:3rem;
+    line-height:1.2;
+    transition:color 0.4s ease;
+  }
+
+  /* ── Gallery Grid ── */
+  .gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:2rem;
+  }
+
+  /* ── Card ── */
+  .card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow:var(--shadow);
+    transition:
+      box-shadow 0.35s ease,
+      transform 0.35s ease,
+      border-color 0.35s ease,
+      background 0.4s ease;
+    cursor:pointer;
+    opacity:0;
+    transform:translateY(28px);
+    animation:fadeUp 0.65s ease forwards;
+  }
+  .card:nth-child(1){animation-delay:0.05s}
+  .card:nth-child(2){animation-delay:0.18s}
+  .card:nth-child(3){animation-delay:0.31s}
+
+  @keyframes fadeUp{
+    to{opacity:1;transform:translateY(0)}
+  }
+
+  .card:hover{
+    box-shadow:var(--shadow-hover);
+    transform:translateY(-8px);
+    border-color:var(--accent);
+  }
+
+  /* Card image area */
+  .card-img{
+    width:100%;
+    height:210px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .card-img .icon{
+    font-size:72px;
+    transition:transform 0.4s ease;
+    user-select:none;
+    line-height:1;
+  }
+  .card:hover .card-img .icon{
+    transform:scale(1.14) rotate(-5deg);
+  }
+
+  /* Badge */
+  .badge{
+    position:absolute;
+    top:14px;right:14px;
+    background:var(--badge-bg);
+    color:var(--badge-text);
+    font-size:11px;
+    font-weight:500;
+    letter-spacing:0.5px;
+    padding:5px 12px;
+    border-radius:20px;
+    transition:background 0.4s ease, color 0.4s ease;
+  }
+
+  /* Card body */
+  .card-body{padding:1.4rem 1.6rem 1.6rem}
+
+  .tag{
+    display:inline-block;
+    background:var(--tag-bg);
+    color:var(--tag-text);
+    font-size:11px;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    padding:4px 11px;
+    border-radius:20px;
+    margin-bottom:0.85rem;
+    transition:background 0.4s ease, color 0.4s ease;
+  }
+
+  .card-title{
+    font-family:'Playfair Display',serif;
+    font-size:21px;
+    font-weight:400;
+    color:var(--text);
+    margin-bottom:0.55rem;
+    line-height:1.3;
+    transition:color 0.4s ease;
+  }
+
+  .card-desc{
+    font-size:14px;
+    color:var(--text2);
+    line-height:1.65;
+    margin-bottom:1.35rem;
+    transition:color 0.4s ease;
+  }
+
+  .card-footer{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+
+  .price{
+    font-size:24px;
+    font-weight:500;
+    color:var(--accent);
+    transition:color 0.4s ease;
+  }
+
+  .btn{
+    background:var(--btn-bg);
+    color:var(--btn-text);
+    border:none;
+    border-radius:9px;
+    font-family:'DM Sans',sans-serif;
+    font-size:13px;
+    font-weight:500;
+    padding:11px 22px;
+    cursor:pointer;
+    letter-spacing:0.3px;
+    transition:
+      background 0.25s ease,
+      transform 0.15s ease,
+      color 0.4s ease;
+  }
+  .btn:hover{background:var(--btn-hover);transform:scale(1.04)}
+  .btn:active{transform:scale(0.97)}
+
+  /* ── Footer ── */
+  footer{
+    text-align:center;
+    padding:2rem;
+    font-size:13px;
+    color:var(--text3);
+    border-top:1px solid var(--border);
+    transition:color 0.4s ease, border-color 0.4s ease;
+  }
+
+  /* ── Responsive ── */
+  @media(max-width:600px){
+    header{padding:1.5rem 1.5rem 1.25rem}
+    main{padding:2rem 1.5rem 3rem}
+    h1{font-size:28px;margin-bottom:2rem}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">Atelier<span>.</span></div>
+  <div class="toggle-wrap">
+    <span class="toggle-label" id="mode-label">Mode clair</span>
+    <button class="toggle" id="themeBtn" aria-label="Basculer le thème clair / sombre"></button>
+  </div>
+</header>
+
+<main>
+  <p class="subtitle">Collection printemps</p>
+  <h1>Objets de désir</h1>
+
+  <div class="gallery">
+
+    <!-- Carte 1 -->
+    <div class="card">
+      <div class="card-img" style="background:linear-gradient(135deg,#FDF0E0 0%,#F5D9B0 100%)">
+        <span class="icon" role="img" aria-label="Bougie">🕯️</span>
+        <span class="badge">Nouveau</span>
+      </div>
+      <div class="card-body">
+        <span class="tag">Maison</span>
+        <h2 class="card-title">Bougie Ambre &amp; Bois</h2>
+        <p class="card-desc">Une fragrance chaude aux notes de santal et d'ambre, coulée à la main en cire de soja naturelle.</p>
+        <div class="card-footer">
+          <span class="price">38 €</span>
+          <button class="btn" onclick="addToCart('Bougie Ambre & Bois')">Ajouter</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Carte 2 -->
+    <div class="card">
+      <div class="card-img" style="background:linear-gradient(135deg,#E8F0E4 0%,#C8DCBE 100%)">
+        <span class="icon" role="img" aria-label="Théière">🫖</span>
+        <span class="badge">Best-seller</span>
+      </div>
+      <div class="card-body">
+        <span class="tag">Thé</span>
+        <h2 class="card-title">Théière en Grès</h2>
+        <p class="card-desc">Façonnée à la main par un artisan japonais, cette théière en grès gris révèle des nuances uniques à chaque pièce.</p>
+        <div class="card-footer">
+          <span class="price">94 €</span>
+          <button class="btn" onclick="addToCart('Théière en Grès')">Ajouter</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Carte 3 -->
+    <div class="card">
+      <div class="card-img" style="background:linear-gradient(135deg,#EDE8F5 0%,#D0C4E8 100%)">
+        <span class="icon" role="img" aria-label="Carnet">📔</span>
+        <span class="badge">Limité</span>
+      </div>
+      <div class="card-body">
+        <span class="tag">Papeterie</span>
+        <h2 class="card-title">Carnet Vélin d'Or</h2>
+        <p class="card-desc">200 pages de papier vélin ivoire 120 g/m², relié en toile de lin avec signet en soie bordeaux.</p>
+        <div class="card-footer">
+          <span class="price">52 €</span>
+          <button class="btn" onclick="addToCart('Carnet Vélin d\'Or')">Ajouter</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  &copy; 2026 Atelier — Galerie de présentation produits
+</footer>
+
+<script>
+  const btn = document.getElementById('themeBtn');
+  const label = document.getElementById('mode-label');
+
+  btn.addEventListener('click', () => {
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    document.documentElement.setAttribute('data-theme', isDark ? '' : 'dark');
+    label.textContent = isDark ? 'Mode clair' : 'Mode sombre';
+  });
+
+  function addToCart(name) {
+    alert('✅ "' + name + '" ajouté au panier !');
+  }
+</script>
+
+</body>
+</html>
